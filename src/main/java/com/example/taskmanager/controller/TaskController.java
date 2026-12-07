@@ -27,7 +27,7 @@ public class TaskController {
     }
 
     @PostMapping("/tasks")
-    public String addTask(@RequestParam String title, @RequestParam String priority) {
+    public String addTask(@RequestParam("title") String title, @RequestParam("priority") String priority) {
 
         try {
             taskService.addTask(title, priority);
@@ -40,13 +40,13 @@ public class TaskController {
     }
 
     @PostMapping("/task/{id}/complete")
-    public String completeTask(@PathVariable int id) {
+    public String completeTask(@PathVariable("id") int id) {
         taskService.updateTaskCompletionStatus(id);
         return "redirect:/";
     }
 
     @PostMapping("/task/{id}/delete")
-    public String deleteTask(@PathVariable int id) {
+    public String deleteTask(@PathVariable("id") int id) {
         taskService.deleteTask(id);
         return "redirect:/";
     }
